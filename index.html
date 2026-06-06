@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D White Car Spa & Detailing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --gold-primary: #d4af37;
+            --gold-secondary: #aa8416;
+            --text-light: #f4f4f4;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Padauk', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(13, 13, 13, 1)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d59085?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            border-bottom: 2px solid var(--gold-primary);
+        }
+
+        .logo-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid var(--gold-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            background-color: #1a1a1a;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+            overflow: hidden; /* ပုံထောင့်တွေ စက်ဝိုင်းအပြင်မထွက်အောင် */
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        /* Services Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold-primary);
+            margin: 10px auto 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--gold-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* Contact / Call to Action Section */
+        .contact-section {
+            background-color: var(--card-bg);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            color: #000;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050505;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        /* Lightbox/Modal for Javascript Info */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 1px solid var(--gold-primary);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        .close-btn {
+            background-color: var(--gold-primary);
+            color: #000;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .container { padding: 2rem 1rem; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://i.ibb.co/k2z5tF6j/IMG-20260607-053215-033.jpg" alt="2D White Car Spa & Detailing Logo" class="logo-img">
+        </div>
+        <h1>2D White Car Spa & Detailing</h1>
+        <p>လူကြီးမင်းတို့၏ အဖိုးတန်မော်တော်ယာဉ်များကို အကောင်းဆုံးသော ဝန်ဆောင်မှုများဖြင့် ပြုပြင်ထိန်းသိမ်းပေးနေပါပြီ။</p>
+    </header>
+
+    <section class="container">
+        <h2 class="section-title">ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုများ</h2>
+        
+        <div class="services-grid">
+            <div class="service-card" onclick="showDetail('ကားရေဆေးခြင်း', 'အဆင့်မြင့်နည်းပညာသုံး ပစ္စည်းများဖြင့် ကားအသားမထိခိုက်ဘဲ ပြောင်စင်အောင် ဆေးကြောပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-car"></i></div>
+                <h3>ကားရေဆေးခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('ဆီဖျန်းသန့်စင်ခြင်း', 'အင်ဂျင်နှင့် အောက်ပိုင်းအစိတ်အပိုင်းများကို သံချေးတက်ခြင်းမှ ကာကွယ်ရန် ဆီဖျန်းသန့်စင်ပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-oil-can"></i></div>
+                <h3>ဆီဖျန်းသန့်စင်ခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('အတွင်းခန်းလျှော်ခြင်း', 'ကားအတွင်းခန်း သားရေနှင့် ကတ္တီပါထိုင်ခုံများကို အနံ့အသက်ကင်းပြီး သန့်ရှင်းလတ်ဆတ်သွားအောင် လျှော်ဖွတ်ပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-couch"></i></div>
+                <h3>အတွင်းခန်းလျှော်ခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('ဖုန်စုပ်ပေးခြင်း (Vacuum)', 'ကားအတွင်းပိုင်း ထောင့်စိစိရှိ ဖုန်မှုန့်များနှင့် အမှိုက်များကို အားပြင်းဖုန်စုပ်စက်ဖြင့် သန့်ရှင်းပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-wind"></i></div>
+                <h3>ဖုန်စုပ်ပေးခြင်း (Vacuum)</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('อနံ့ဖျောက်ခြင်း', 'ကားအတွင်းခန်းအတွင်းရှိ မလိုလားအပ်သော မှိုနံ့၊ ဆေးလိပ်နံ့နှင့် အနံ့ဆိုးများကို အပြီးတိုင်ဖျောက်ပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-spray-can"></i></div>
+                <h3>အနံ့ဖျောက်ခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('စက်ပေါ်လစ် / လက်ပေါ်လစ်', 'ကားဆေးသား အရောင်တင်ခြင်းနှင့် အစစ်အမှန်အတိုင်း ပြန်လည်တောက်ပလာစေရန် ပေါ်လစ်တင်ပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>စက်ပေါ်လစ် / လက်ပေါ်လစ်</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('ကားအောက်ခံရေဆေးခြင်း', 'ကားအောက်ပိုင်းတွင် ကပ်ညှိနေသော ရွှံ့နွံများနှင့် ဖုန်ဆိုးများကို ဖိအားပြင်းရေပန်းဖြင့် ဆေးကြောပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-arrows-up-to-line"></i></div>
+                <h3>ကားအောက်ခံရေဆေးခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('တာယာအဆီလိမ်းခြင်း', 'တာယာများကို သက်တမ်းကြာရှည်စေပြီး အသစ်အတိုင်း မည်းနက်ပြောင်ချောနေစေရန် အဆီလိမ်းပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-circle-notch"></i></div>
+                <h3>တာယာအဆီလိမ်းခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('ရှေ့မှန်အကာအကွယ်လိမ်းခြင်း', 'မိုးရေတင်ခြင်းမှ ကာကွယ်ရန်နှင့် မြင်ကွင်းကြည်လင်စေရန် ရှေ့မှန်ကို Coating ထိန်းသိမ်းမှု ပြုလုပ်ပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-window-maximize"></i></div>
+                <h3>ရှေ့မှန်အကာအကွယ်လိမ်းခြင်း</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('အင်ဂျင်ခန်းသန့်ရှင်းရေး', 'အင်ဂျင်အတွင်းပိုင်း စနစ်များကို မထိခိုက်စေဘဲ ဖုန်နှင့် ဆီဂျီးများကို သေသပ်စွာ သန့်ရှင်းပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <h3>အင်ဂျင်ခန်းသန့်ရှင်းရေး</h3>
+            </div>
+
+            <div class="service-card" onclick="showDetail('ကြမ်းခင်းကော်ဇော လျှော်ပေးခြင်း', 'ကားကြမ်းခင်း ကော်ဇောများတွင် ကပ်နေသော အညစ်အကြေးများကို သီးသန့်လျှော်ဖွတ် အခြောက်ခံပေးခြင်း။')">
+                <div class="service-icon"><i class="fa-solid fa-mattress-pillow"></i></div>
+                <h3>ကြမ်းခင်းကော်ဇော လျှော်ပေးခြင်း</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2>အသေးစိတ်သိရှိလိုပါက ဆက်သွယ်ရန်</h2>
+        <p>လူကြီးမင်းတို့၏ ကားများကို စိတ်တိုင်းကျ သန့်ရှင်းရေးလုပ်ဖို့ အခုပဲ ဖုန်းဆက်လိုက်ပါ</p>
+        <a href="tel:09751030225" class="cta-btn">
+            <i class="fa-solid fa-phone-flip"></i> 09 751030225
+        </a>
+    </section>
+
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: var(--gold-primary); margin-bottom: 1rem;"></h2>
+            <p id="modalBody" style="color: var(--text-light);"></p>
+            <button class="close-btn" onclick="closeModal()">ပိတ်မည်</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 2D White Car Spa & Detailing. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function showDetail(title, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = description;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById('detailModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
+
